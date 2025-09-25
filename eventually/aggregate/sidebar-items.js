@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["RehydrateError"],"mod":["repository","test"],"struct":["Root"],"trait":["Aggregate"]};

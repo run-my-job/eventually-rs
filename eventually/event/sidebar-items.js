@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["VersionSelect"],"mod":["store"],"struct":["Persisted"],"type":["Envelope","Stream"]};

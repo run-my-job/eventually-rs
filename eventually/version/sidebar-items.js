@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Check"],"struct":["ConflictError"],"type":["Version"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"attr":["aggregate_root"]};

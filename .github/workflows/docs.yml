@@ -1,13 +1,9 @@
 name: Generate docs (main)
-on:
-  push:
-    branches:
-      - main
-
+on: push
 jobs:
   docs:
     name: Docs
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Install Protoc
         uses: arduino/setup-protoc@v3

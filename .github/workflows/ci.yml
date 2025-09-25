@@ -1,13 +1,10 @@
 name: Continuous Integration
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: push
 
 jobs:
   test:
     name: Test
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     continue-on-error: ${{ matrix.required }}
     strategy:
       matrix:
@@ -43,11 +40,12 @@ jobs:
           command: test
           args: --workspace --all-features
         env:
-          DATABASE_URL: postgres://eventually:password@localhost:5432/eventually?sslmode=disable
+          DATABASE_URL: 
+            postgres://eventually:password@localhost:5432/eventually?sslmode=disable
 
   coverage:
     name: Code Coverage
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     services:
       postgres:
@@ -86,9 +84,11 @@ jobs:
         uses: taiki-e/install-action@cargo-llvm-cov
 
       - name: Run llvm-cov
-        run: cargo llvm-cov --all-features --doctests --workspace --lcov --output-path lcov.info
+        run: cargo llvm-cov --all-features --doctests --workspace --lcov 
+          --output-path lcov.info
         env:
-          DATABASE_URL: postgres://eventually:password@localhost:5432/eventually?sslmode=disable
+          DATABASE_URL: 
+            postgres://eventually:password@localhost:5432/eventually?sslmode=disable
 
       - name: Upload to codecov.io
         uses: codecov/codecov-action@ad3126e916f78f00edff4ed0317cf185271ccc2d # v5
@@ -103,7 +103,7 @@ jobs:
 
   formatting:
     name: Rustfmt Check
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout sources
         uses: actions/checkout@v4
@@ -124,7 +124,7 @@ jobs:
 
   lint:
     name: Clippy Lint
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Install Protoc
         uses: arduino/setup-protoc@v3
